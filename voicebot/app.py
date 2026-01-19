@@ -11,6 +11,7 @@ from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastrtc import Stream
 from fastrtc.stream import Body
+from gradio import mount_gradio_app
 from gradio.utils import get_space
 from pydantic import BaseModel
 from wgtwo.webterminal.v0 import webterminal_pb2
@@ -78,6 +79,8 @@ def initialize_app():
     """Initialize the FastAPI app and mount the stream."""
     app = FastAPI()
     stream.mount(app)
+    # Mount the built-in UI for testing
+    mount_gradio_app(app, stream.ui, path="/ui")
     return app
 
 async def handle_offer(offer, call_id):
