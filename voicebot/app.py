@@ -10,6 +10,7 @@ from common import logger
 from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastrtc import Stream
+from fastrtc.stream import Body
 from gradio.utils import get_space
 from pydantic import BaseModel
 from wgtwo.webterminal.v0 import webterminal_pb2
@@ -46,11 +47,6 @@ clientSecret = args.client_secret
 msisdn = args.msisdn
 openai_api_key = args.openai_api_key
 gemini_api_key = args.gemini_api_key
-
-class Body(BaseModel):
-    sdp: str
-    type: str
-    webrtc_id: str
 
 def initialize_handler():
     """Initialize the appropriate handler based on environment variables or arguments."""

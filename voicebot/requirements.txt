@@ -2,7 +2,7 @@
 grpcio
 protobuf
 grpc-interceptor
-fastrtc @ git+https://github.com/freddyaboulton/fastrtc@main
+fastrtc
 vad
 python-dotenv
 google-genai
